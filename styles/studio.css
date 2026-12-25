@@ -1,0 +1,45 @@
+/* Controls in the isolated renderer share the shell's palette and type scale. */
+#root>header{display:none}
+:root{
+ --blue:#008471;--azure:#007969;--accent:#e7f7f2;--accent-border:#bee8de;--blue-line:#67baa9;
+ --bg:#f4f7f8;--ink:#152c32;--label:#36515a;--muted:#566970;--weak:#708087;--soft:#eff5f5;
+ --card:#fff;--line:#dbe5e6;--rule:#e5edec;--input:#fbfefd;--track:#d8e9e6;
+}
+:root[data-theme=dark]{
+ --bg:#0c151d;--card:#14232c;--input:#101d24;--ink:#ecf5f6;--label:#d4e6eb;--muted:#b2c6ce;--weak:#a1b9c4;
+ --blue:#53dac2;--azure:#63e6cc;--accent:#143b39;--accent-border:#398c80;--blue-line:#348e83;
+ --line:#2b414d;--rule:#2a4049;--soft:#1b2e37;--track:#344951;--float:#14232cf7
+}
+:root .primary,:root .play{background:#008471;color:#fff;border-color:#008471}
+:root .primary:hover,:root .play:hover{background:#007061;color:white}
+main.shell{width:calc(100% - clamp(34px,5.7vw,90px));max-width:1360px}
+.title-row{padding:22px 0 19px}
+.title-block h1{letter-spacing:0;font-size:clamp(22px,2.25vw,30px)}
+.actions{gap:9px}
+.actions .link-transfer{background:var(--accent);border-color:var(--accent-border);color:var(--azure);font-weight:600}
+@media(min-width:901px){
+ .workspace{grid-template-columns:minmax(0,1fr) clamp(303px,27vw,377px);gap:18px}
+ .visual:not(.fullscreen) .viewport{height:clamp(329px,calc(100svh - 369px),689px)}
+ .workspace .card{border-radius:16px}
+}
+@media(max-width:1100px){
+ main.shell{width:calc(100% - 32px)}
+ .actions{gap:6px}
+ .title-block{gap:11px}
+}
+@media(max-width:620px){
+ main.shell{width:calc(100% - 6.4vw)}
+ .title-row{padding:15px 0;gap:7px;flex-wrap:wrap}
+ .title-block h1{font-size:19px}
+ .title-block{gap:8px}
+ .actions .link-transfer{display:inline-flex;padding-inline:7px;font-size:13px;white-space:nowrap}
+ .title-row:has(.link-transfer) .actions{width:100%;justify-content:flex-end}
+ .title-row:has(.link-transfer) .link-transfer{margin-right:auto;padding-inline:12px}
+ .title-row:has(.link-transfer) .actions button span{display:inline}
+ .title-row:has(.link-transfer) .actions button:not(.menu button){width:auto;padding-inline:8px;gap:4px;font-size:13px}
+ .title-row:has(.link-transfer) .actions button.link-transfer{padding-inline:12px}
+ .title-row:has(.link-transfer) .actions .reset{padding-inline:3px}
+ .title-row:has(.link-transfer) .actions .reset span{display:none}
+ .title-row:has(.link-transfer) .actions{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:370px){.title-row:has(.link-transfer) .actions button span{display:none}}

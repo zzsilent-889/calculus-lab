@@ -1,0 +1,15 @@
+{
+  "name": "微积分实验室",
+  "short_name": "微积分实验室",
+  "lang":"zh-CN",
+  "description":"旋转体两法验算、函数绘图、二重积分、导数、中值定理、泰勒级数与空间几何。",
+  "display":"standalone",
+  "start_url":"./index.html",
+  "scope":"./",
+  "background_color":"#f4f7f8",
+  "theme_color":"#008471",
+  "icons":[
+    {"src":"./icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"./icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

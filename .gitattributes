@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+vendor/studio/*.min.js linguist-vendored
+vendor/studio/fonts.css linguist-vendored

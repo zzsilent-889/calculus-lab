@@ -1,0 +1,24 @@
+html[data-theme=dark]{
+ color-scheme:dark; --bg:#0c151d;--panel:#14232c;--panel-2:#1b2e37;--ink:#ecf5f6;--text:var(--ink);
+ --muted:#b2c6ce;--text-2:var(--muted);--text-3:#9db7c3;--light:#314651;--line:#2b414d;--border:var(--line);--border-strong:#405864;
+ --teal:#53dac2;--soft:#143b39;--track:#253b44;--accent:var(--teal);--accent-soft:#123a39;
+ --accent-border:#398c80;--scene-bg:#0e1218;--bad:#ff9f8e;--overlay-bg:#162731f7
+}
+[data-theme=dark] :is(h1,.course p .katex,td .katex,li .katex,.volHint .katex,.rangeRow,output,.choiceLine,.questionTop p,.numberBox label){color:var(--ink)}
+[data-theme=dark] :is(.intro p,.selectBox svg.ic,.volSeg button,.switch,.icbtn,.legend,.legend .drag,.info p,.valueRow,.setup h3 span,#modalBody p,.unit small,.localNote,.smallnote,.exactNote,#principle small){color:var(--muted)}
+[data-theme=dark] :is(.card,dialog,.stage,.controls,.volBtn,.selectBox,.numberLine input,select option,.option,.tile){background:var(--panel);border-color:var(--line)}
+[data-theme=dark] :is(.volSeg,th,.concept,.built,.numberBox,.option b,.dots button,.sumFig,.learnPlot,#quizFig){color:var(--ink);background:var(--panel-2);border-color:var(--line)}
+[data-theme=dark] :is(.track,.quizMap progress){background:var(--border-strong)}
+[data-theme=dark] progress::-webkit-progress-bar{background:var(--track)}
+[data-theme=dark] .key.dash{border-color:var(--muted)}
+[data-theme=dark] .course input[type=range]{--rail:linear-gradient(to right,var(--hl) 0 var(--pct),#32505a var(--pct) 100%)}
+[data-theme=dark] .rangeRow:not(.amber){--hl:#24c6aa}
+[data-theme=dark] :is(.play,.step h3 span, .kicker,.dots button.ok,.icbtn:hover,.volSeg button[aria-pressed=false]:hover){background:var(--soft);color:var(--teal)}
+[data-theme=dark] :is(.volBtn:hover,.selectBox:hover,.option:hover,.tile:hover){color:var(--teal);border-color:var(--teal)}
+[data-theme=dark] :is(.volBtn.primary,.volSeg button[aria-pressed=true],input:checked+.track,.taskCard button.correct b,.taskCard button.selected b){background:#007d6d;color:white;border-color:#008c7b}
+[data-theme=dark] :is(#degrees,.textBtn,.textBtn:hover,.info p b,.volHint b,summary,#principle .part:nth-child(2) .katex,#principle .part:nth-child(4) .katex){color:var(--teal)}
+[data-theme=dark] :is(.volHint,.resultBox,#learnText,#learnText p,#principle){color:#bbf5e9;background:var(--soft)}
+[data-theme=dark] :is(#position,.point){color:#ffb877}
+[data-theme=dark] :is(.valueRow .live,.volHint.warn,.dots button.oops,.taskCard button.error){background:#452d21;color:#ffbf85}
+[data-theme=dark] :is(.taskCard button.selected,.taskCard button.correct){background:var(--soft);color:#9af5de;border-color:var(--accent-border)}
+[data-theme=dark] .learnControl{border-color:var(--line)}

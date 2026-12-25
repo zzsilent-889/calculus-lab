@@ -1,0 +1,92 @@
+/* 统一实验目录、跨模块工具栏和实验记录 */
+.rail{padding-bottom:16px}
+.wordmark{gap:7px;padding-left:6px}
+.wordmark span{font-size:1.0875rem}
+.railCaption{padding-top:19px}
+.subjects{gap:5px}
+.subject{padding-block:11px}
+.railBottom{padding-top:13px}
+.footName{padding-top:12px;margin-top:8px}
+#studyNav{gap:clamp(16px,2.15vw,36px)}
+#studyNav button{font-size:.962rem;gap:7px}
+#modeTabs{display:inline-flex;padding:4px;background:var(--track);gap:3px;border-radius:12px;min-width:0}
+#modeTabs button{min-height:32px;font-weight:550;padding:4px 15px;white-space:nowrap;color:var(--muted);font-size:.935rem;border-radius:9px}
+#modeTabs button[aria-current]{color:var(--teal);background:var(--panel);box-shadow:0 1px 3px #11334410}
+#myLab svg,#saveNow svg{width:18px}
+#studio{height:calc(100dvh - var(--bar));min-height:370px}
+.studioFrame{display:block;border:0;width:100%;height:100%;background:var(--bg)}
+.storedItem{display:flex;align-items:center;gap:19px;padding:15px 0;border-bottom:1px solid var(--line)}
+.storedLaunch{flex:1;min-width:0;display:flex;flex-direction:column;align-items:start;text-align:left;gap:2px}
+.storedLaunch strong{font-size:1.03rem;overflow-wrap:anywhere;line-height:1.6}
+.storedLaunch:hover strong{color:var(--teal)}
+.storedLaunch small,.storageNote{color:var(--muted);font-size:.875rem;margin-top:3px}
+.storedItem .remove{color:var(--bad)}
+#modalBody p.storageNote{margin-top:20px}
+.storeActions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.savedForm label{font-weight:600}
+.savedForm input{border:1px solid var(--border-strong);background:var(--panel-2);display:block;width:100%;padding:10px 14px;border-radius:10px;margin:10px 0;color:var(--ink);font-weight:450}
+.nextArea{gap:10px}
+@media(max-height:835px) and (min-width:981px){
+ .railCaption{padding:16px 13px 10px}.subject{padding-block:8px}
+ .subjects{gap:3px}.footName{padding-top:8px}
+}
+@media(max-width:1430px) and (min-width:1221px){
+ .wordmark{padding-left:3px}
+ .wordmark span{font-size:1.02rem}
+ .wordmark svg{width:34px}
+ .headTools{gap:7px}
+}
+@media(min-width:981px) and (max-width:1220px){
+ .subject{height:48px;padding:0}.subjects{gap:11px}.wordmark{padding-left:0}
+ #studyNav{gap:18px}#studyNav button{gap:4px;font-size:.93rem}.headTools{gap:6px}
+ .formulaKey{padding-inline:10px}
+}
+@media(max-width:1060px){
+ #studyNav .ic{display:none}
+ #studyNav{gap:23px}
+ .bar{gap:13px}.formulaKey{padding-inline:9px}
+}
+@media(max-width:980px){
+ .headTools{gap:6px}#studyNav button{font-size:.913rem}
+ .rail .wordmark{padding-left:14px}
+ #studyNav{gap:18px}
+ .subject{padding-block:8px}
+ .headbtn{width:36px;height:36px}
+ .formulaKey{height:36px}
+ .nextArea .volBtn{padding-inline:12px}
+}
+@media(max-width:800px){
+ .bar{gap:0 9px}
+ #studyNav{gap:10px}
+ .bar:has(#studyNav:not([hidden])) #mobileSubject{font-size:1.04rem}
+ .headTools{gap:5px}
+ .formulaKey{font-size:.86rem}
+ .bar:has(#modeTabs:not([hidden])) #modeTabs{grid-area:2/1/3/-1;width:100%;margin:0 0 10px}
+ #modeTabs button{flex:1}
+ #studio{height:calc(100dvh - 60px)}
+ body:has(.modeTabs:not([hidden])) #studio{height:calc(100dvh - 110px)}
+ body[data-view=surface] #studio{height:calc(100dvh - 106px)}
+ .nextArea{display:grid;grid-template-columns:1fr 1fr}
+ .nextArea .volBtn{padding-inline:8px}
+ .storedItem{gap:11px}
+}
+@media(max-width:595px){
+ #studyNav{gap:4px}#studyNav button{font-size:.846rem} .headbtn{width:33px;height:34px}
+ .headTools{gap:4px}.formulaKey{padding-inline:7px;height:34px}.formulaKey .ic{display:none}
+ .otherTitle{gap:0}
+}
+@media(max-width:364px){
+ #studyNav button{font-size:.78rem;letter-spacing:-.02em}
+ .bar{gap:0 6px}.headbtn{width:30px;height:32px}
+ .formulaKey{font-size:.8rem;padding-inline:5px;height:32px}
+}
+
+.padField{position:relative}
+.padField .expr-input{padding-right:40px}
+.padToggle{position:absolute;inset:1px 1px 1px auto;border-radius:7px;width:36px;color:var(--muted)}
+.padToggle[aria-expanded=true],.padToggle:hover,.miniPad button:hover{color:var(--teal);background:var(--accent-soft)}
+.padToggle svg{width:19px;height:19px}
+.miniPad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:7px;padding:7px;background:var(--track);border-radius:10px;scroll-margin:12px}
+.miniPad button{min-height:34px;min-width:0;border-radius:6px;color:var(--ink);font-size:.9rem;background:var(--panel);border:1px solid var(--line)}
+.miniPad button:last-child{background:#007f6d;color:#fff;font-size:.82rem}
+@media(max-width:700px){.miniPad button{min-height:40px}}

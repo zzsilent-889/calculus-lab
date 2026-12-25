@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8f8">
+<meta name="description" content="高等数学交互实验。旋转体体积、二重积分、函数绘图、导数、中值定理、级数和空间解析几何。">
+<title>微积分实验室 · Calculus Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23008270'/%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Cellipse cx='16' cy='10' rx='10' ry='4'/%3E%3Cpath d='M6 16a10 4 0 0 0 20 0M6 22a10 4 0 0 0 20 0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/course.css">
+<link rel="stylesheet" href="styles/site.css">
+<link rel="stylesheet" href="styles/night.css">
+<link rel="stylesheet" href="styles/merge.css">
+</head>
+<body>
+<div id="app">
+  <div class="veil" id="veil" hidden></div>
+  <aside class="rail" id="rail">
+    <button class="wordmark" data-nav="solid"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <g transform="rotate(-16 22 22)">
+    <path fill="#075D54" d="M4 24v6.4a18 8.4 0 0 0 36 0V24Z"/><ellipse fill="#068877" cx="22" cy="24" rx="18" ry="8.4"/>
+    <path fill="#fff" d="M4 21.5v2a18 8.4 0 0 0 36 0v-2Z"/>
+    <path fill="#029381" d="M4 15v6.5a18 8.4 0 0 0 36 0V15Z"/>
+    <path fill="#fff" d="M4 12v2a18 8.4 0 0 0 36 0v-2Z"/>
+    <ellipse fill="#13b39c" cx="22" cy="12" rx="18" ry="8.4"/><ellipse cx="22" cy="12" rx="10" ry="4.3" fill="#fff"/><path d="M12 12a10 4.3 0 0 1 20 0" fill="#0b7268"/>
+    </g>
+   </svg><span>微积分实验室<small>Calculus Lab</small></span></button>
+    <div class="railCaption">实验目录</div>
+    <nav class="subjects" id="subjects" aria-label="高数实验目录"></nav>
+    <div class="railBottom">
+      <button class="practiceAccess" data-nav="drill"><span>旋转体练习 <b id="masterCount"></b></span><progress id="master" value="0" max="16"></progress></button>
+      <div class="footName">高等数学 · 交互学习</div>
+    </div>
+  </aside>
+  <main id="content">
+    <header class="siteHead">
+      <div class="bar">
+        <button class="headbtn" id="menu" aria-controls="rail" aria-expanded="false" aria-label="展开实验目录" title="实验目录"><i data-i="open"></i></button>
+        <span id="mobileSubject">旋转体</span>
+        <nav id="studyNav" aria-label="旋转体学习">
+          <button data-nav="solid"><i data-i="cube"></i>例题演示</button>
+          <button data-nav="custom"><i data-i="tune"></i>自定义实验</button>
+          <button data-nav="surface"><i data-i="layers"></i>曲面观察</button>
+          <button data-nav="guide"><i data-i="book"></i>解题指南</button>
+          <button data-nav="drill"><i data-i="pencil"></i>巩固练习</button>
+        </nav>
+        <div class="otherTitle" hidden><strong id="otherName"></strong><span id="otherIntro"></span></div>
+        <nav class="modeTabs" id="modeTabs" aria-label="实验模式" hidden></nav>
+        <div class="headTools">
+          <button class="formulaKey" id="quick"><i data-i="sigma"></i>公式速查</button>
+          <button class="headbtn" id="saveNow" aria-label="保存实验" title="保存实验"><i data-i="save"></i></button>
+          <button class="headbtn" id="myLab" aria-label="我的实验" title="我的实验"><i data-i="folder"></i></button>
+          <button class="headbtn" id="howTo" aria-label="实验操作说明" title="操作说明"><i data-i="info"></i></button>
+          <button class="headbtn" id="switchTheme" aria-label="切换深色模式" title="切换主题"><i data-i="moon"></i></button>
+        </div>
+      </div>
+    </header>
+    <div class="course"><div class="wrap" id="volumePages">
+ <section id="lab" class="screen">
+  <div class="intro">
+   <div><h1>定积分求旋转体体积</h1><p id="problem"></p></div>
+   <div class="pickers">
+    <label class="selectBox"><i data-i="curve"></i><select id="region" aria-label="选择平面区域"></select><i data-i="chev"></i></label>
+    <label class="selectBox"><i data-i="axis"></i><select id="axis" aria-label="选择旋转轴"></select><i data-i="chev"></i></label>
+   </div>
+  </div>
+  <div class="board">
+   <section class="card stage" aria-label="交互图形">
+    <div class="tools">
+     <div class="volSeg" role="group" aria-label="切换解法">
+      <button id="shell" aria-pressed="true"><i data-i="shell"></i>柱壳法</button>
+      <button id="washer" aria-pressed="false"><i data-i="disc"></i><span>圆盘法</span></button>
+     </div>
+     <div class="moreTools">
+      <label class="switch"><input type="checkbox" role="switch" id="showSolid" checked><span class="track"></span>显示整体</label>
+      <span class="vline"></span>
+      <button class="icbtn" aria-label="重置视图" title="重置视图" id="reset"><i data-i="reset"></i></button>
+      <button class="icbtn" aria-label="放大图形" title="放大图形" id="expand"><i data-i="max"></i></button>
+     </div>
+    </div>
+    <div id="scene">
+     <canvas id="plot" tabindex="0" aria-label="平面区域，可用方向键移动橙色细条"></canvas>
+     <canvas id="model" tabindex="0" aria-label="三维旋转体，用鼠标拖动或按方向键调整视角"></canvas>
+    </div>
+    <div class="legend">
+     <span><b class="key"></b>平面区域</span><span><b class="key orange"></b>当前微元</span><span><b class="key dash"></b>旋转轴</span>
+     <span class="drag"><i data-i="hand"></i>拖动模型旋转视角</span>
+    </div>
+    <div class="controls">
+     <div class="sliders">
+      <label class="rangeRow amber"><span>细条位置</span><input id="pos" type="range" min="0" max="100" value="60" step="1"><output id="position" for="pos"></output></label>
+      <label class="rangeRow"><span>旋转角度</span><input id="angle" type="range" min="0" max="360" step="1" value="300"><output id="degrees" for="angle">300°</output></label>
+     </div>
+     <button class="volBtn play" id="play"><i data-i="play"></i>旋转一周</button>
+    </div>
+   </section>
+   <aside id="info" class="card info">
+    <div class="blockHead"><h2><i data-i="layers"></i>微元分析</h2><button id="why" class="textBtn"><i data-i="bulb"></i>公式怎么来</button></div>
+    <p id="intuition"></p>
+    <div id="principle"></div>
+    <div id="values"></div>
+    <div class="setup">
+     <h3>列出定积分<span>按完整一周计算</span></h3>
+     <div id="integral"></div>
+    </div>
+    <button id="solve" class="volBtn primary"><i data-i="calc"></i>查看分步计算</button>
+   </aside>
+  </div>
+  <section class="card sumLab">
+   <div class="sumText">
+    <h2><i data-i="stack"></i>从有限个微元到定积分</h2>
+    <p id="sumHelp"></p>
+    <label class="rangeRow"><span>等分数 <em>n</em></span><input type="range" id="parts" min="1" max="120" value="6" step="1"><output id="count" for="parts">6</output></label>
+    <div class="numbers" id="sums"></div>
+    <p id="exactNote" class="exactNote" hidden></p><div class="sumNav"><button class="textBtn" id="sumSteps"><i data-i="sigma"></i>求和怎样变成积分</button><button class="textBtn" id="compare"><i data-i="compare"></i>对照两种解法</button></div>
+   </div>
+   <div class="sumFig"><canvas id="riemann" role="img" aria-label="中点矩形与旋转近似体"></canvas></div>
+  </section>
+  <div class="nextArea"><button id="saveLesson" class="volBtn"><i data-i="save"></i>保存实验</button><button data-nav="custom" class="volBtn"><i data-i="tune"></i>用本题自定义</button><button data-nav="guide" class="volBtn"><i data-i="book"></i>怎样选择解法</button><button data-nav="drill" class="volBtn primary"><i data-i="pencil"></i>开始练习</button></div>
+ </section>
+ <section id="guide" class="screen" hidden></section>
+ <section id="drill" class="screen" hidden></section>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="modalHead"><h2 id="modalTitle"></h2><button class="icbtn" title="关闭" aria-label="关闭" id="close"><i data-i="x"></i></button></div>
+ <div id="modalBody"></div>
+</dialog>
+</div>
+    <section id="studio" hidden></section>
+    <section id="bench" class="workbench" hidden></section>
+  </main>
+</div>
+<noscript>本应用需要启用 JavaScript。</noscript>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="dist/app.js"></script>
+</body>
+</html>
