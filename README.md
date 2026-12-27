@@ -2,7 +2,7 @@
 
 一个可以离线使用的中文高数实验室。拖动平面图上的细条，观察它怎样旋转成柱壳、圆盘或圆环，再用同一道题对照两种积分式。
 
-**[下载单文件版](https://github.com/zhy-666-nb/calculus-lab/releases/latest/download/Calculus-Lab.html)**　·　[本地构建](#本地构建)　·　[数学实现](#数学实现)
+**[下载单文件版](https://github.com/zzsilent-889/calculus-lab/releases/latest/download/Calculus-Lab.html)**　·　[本地构建](#本地构建)　·　[数学实现](#数学实现)
 
 下载 `Calculus-Lab.html` 后，用现代浏览器直接打开。桌面和触屏都能操作，部分三维实验需要 WebGL 2。
 
